@@ -2,13 +2,19 @@ const Database = require('better-sqlite3')
 const path = require('path')
 const { app } = require('electron')
 
-const DB_PATH = path.join(app.getPath('userData'), 'expenses.db')
-
 let db
+let dbPath
+
+function getDBPath() {
+  if (!dbPath) {
+    dbPath = path.join(app.getPath('userData'), 'expenses.db')
+  }
+  return dbPath
+}
 
 function getDB() {
   if (!db) {
-    db = new Database(DB_PATH)
+    db = new Database(getDBPath())
     db.pragma('journal_mode = WAL')
     db.exec(`
       CREATE TABLE IF NOT EXISTS expenses (

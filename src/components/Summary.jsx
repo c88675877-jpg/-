@@ -11,6 +11,24 @@ export default function Summary() {
   const [month, setMonth] = useState(m)
   const [data, setData] = useState(null)
 
+  function goPrevMonth() {
+    if (month === 1) {
+      setYear(y => y - 1)
+      setMonth(12)
+    } else {
+      setMonth(m => m - 1)
+    }
+  }
+
+  function goNextMonth() {
+    if (month === 12) {
+      setYear(y => y + 1)
+      setMonth(1)
+    } else {
+      setMonth(m => m + 1)
+    }
+  }
+
   const load = useCallback(async () => {
     try {
       const result = await window.electronAPI.getSummary(year, month)
@@ -32,11 +50,11 @@ export default function Summary() {
     <div className="summary">
       <h2>月度概览</h2>
       <div className="summary-nav">
-        <button onClick={() => month === 1 ? setYear(y => y - 1) || setMonth(12) : setMonth(m => m - 1)}>
+        <button onClick={goPrevMonth}>
           ← 上月
         </button>
         <span>{year}年{month}月</span>
-        <button onClick={() => month === 12 ? setYear(y => y + 1) || setMonth(1) : setMonth(m => m + 1)}>
+        <button onClick={goNextMonth}>
           下月 →
         </button>
       </div>
