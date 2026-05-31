@@ -13,7 +13,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>💰 记账小工具</h1>
+        <h1>💰 我的记账工具</h1>
       </header>
       <main className="app-main">
         <section className="panel panel-add">
